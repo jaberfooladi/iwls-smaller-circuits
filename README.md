@@ -56,6 +56,6 @@ other 56 circuits are not here yet.
 
 If you know a smaller published circuit, please open an issue with its source and I will correct the table.
 
-The search program is not part of this folder. It and the check were written with the help of AI tools.
+The search program is not part of this folder.
 
 Jaber Fooladi
