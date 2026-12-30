@@ -48,9 +48,9 @@ They are listed in [TABLE.md](TABLE.md), and `sizes.csv` has the published size 
 
 ## The functions of 2026
 
-For 60 of the 100 functions of the 2026 contest the same search found circuits with fewer gates than any published one, 16.6 % fewer on average.
-Fifteen functions of 2025 came back in that set, so four of the 60 are in this folder. The contest of 2027 uses the set of 2026 again, and the
-other 56 circuits are not here yet.
+For 60 of the 100 functions of the 2026 contest the same search found circuits with fewer gates than any published one I could find,
+16.6 % fewer on average. Fifteen functions of 2025 came back in that set, so four of the 60 are in this folder. The contest of 2027 uses the set of
+2026 again, and the other 56 circuits are not here yet.
 
 ## Sources of the published sizes
 
