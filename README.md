@@ -1,26 +1,35 @@
 # Smaller circuits for functions of the IWLS 2025 contest
 
+[![check](https://github.com/jaberfooladi/iwls-smaller-circuits/actions/workflows/check.yml/badge.svg)](https://github.com/jaberfooladi/iwls-smaller-circuits/actions/workflows/check.yml)
+
+**73 circuits with fewer AND gates than any published circuit I could find, 21.6 % fewer on average.**
+
 The programming contest of the International Workshop on Logic & Synthesis (IWLS) hands out logic functions as truth tables and asks for
 circuits made of two-input AND gates and inverters. In 2025 the goal was the smallest number of AND gates. This folder holds circuits for 73 of
-the 100 functions that were new that year (ex100 to ex199). Each has at least 1 % and at least two AND gates fewer than the smallest published
-circuit I could find by 28 December 2026.
+the 100 functions that were new that year (ex100 to ex199). I did not enter the contest, and the search may start from a published circuit.
+
+## Check it in one minute
+
+```sh
+git clone https://github.com/jaberfooladi/iwls-smaller-circuits
+cd iwls-smaller-circuits
+python3 check.py
+```
+
+The program needs only standard Python and takes a few seconds. It reads every circuit, counts gates and levels, and compares all outputs with
+the official truth table on every input pattern. If ABC is installed, ABC computes each truth table a second time. To leave out my copy of the
+truth tables, clone the [repository of the contest](https://github.com/alanminko/iwls2025-ls-contest) and run
+`python3 check.py --contest iwls2025-ls-contest`. The mark at the top of this page stands for exactly this check, done by GitHub after every change.
+
+## The result in numbers
 
 | Functions with fewer gates | Mean saving on these | Median | Largest | No more levels than the smallest circuit of the contest |
 |---|---|---|---|---|
 | 73 of 100 | 21.6 % | 14.0 % | 89.0 % | 32 |
 
-The 73 circuits are listed in [TABLE.md](TABLE.md), and `sizes.csv` has the published size of all 100 functions. There `contest_gates` and
+Each of the 73 circuits has at least 1 % and at least two AND gates fewer than the smallest published circuit I could find by 28 December 2026.
+They are listed in [TABLE.md](TABLE.md), and `sizes.csv` has the published size of all 100 functions. There `contest_gates` and
 `contest_levels` belong to the smallest circuit submitted to the contest, and the last four columns to the circuits in this folder.
-
-## Check
-
-    python3 check.py
-
-The program needs only standard Python and takes a few seconds. It reads every circuit, counts gates and levels, and compares all outputs with
-the official truth table on every input pattern. If ABC is installed, ABC computes each truth table a second time. To leave out my copy of the
-truth tables, clone the repository of the contest and run
-
-    python3 check.py --contest iwls2025-ls-contest
 
 ## Folders
 
@@ -36,7 +45,6 @@ truth tables, clone the repository of the contest and run
 - The largest savings are on arithmetic with short floating-point numbers. There the teams had a truth table without a name, and their circuits
   are far from what a designer who knows the operation would draw. I have not compared with such a design.
 - The teams worked to a deadline. The comparison is with what they published.
-- None of these circuits was entered in a contest.
 
 ## The functions of 2026
 

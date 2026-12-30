@@ -1,0 +1,19 @@
+# Checks every circuit on a fresh machine, with the truth tables from the repository of the contest: once by check.py and once by ABC.
+name: check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install ABC
+        run: sudo apt-get update && sudo apt-get install -y yosys-abc
+      - name: Get the truth tables of the contest
+        run: git clone -q --depth 1 https://github.com/alanminko/iwls2025-ls-contest ../contest
+      - name: Check every circuit
+        shell: bash
+        run: |
+          python3 check.py --contest ../contest | tee result.txt
+          { echo '```'; tail -2 result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
